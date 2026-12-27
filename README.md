@@ -1,76 +1,83 @@
-# Çoklu İş Parçacıklı Üretici–Tüketici Sistemi ve Kilitlenme Tespiti
+# Multithreaded Producer–Consumer System with Deadlock Detection
 
-Sakarya Üniversitesi – İşletim Sistemleri Dersi Projesi (2026–2027 Güz)
+Sakarya University – Operating Systems course project (Fall 2026–2027)
 
-Üretici ve tüketici iş parçacıkları, sınırlı tamponlar üzerinden veri aktarır.
-Ayrı bir dedektör iş parçacığı bekleme grafiğini izler; kilitlenmeleri bulur,
-gösterir ve sistemi kurtarır.
+Producer and consumer threads pass data to each other through bounded buffers.
+A separate detector thread watches the wait-for graph: it finds deadlocks,
+reports them and recovers the system.
 
-## Derleme ve çalıştırma
+The code comments, program output and report are in Turkish. Some names you
+will see: `uretici_tuketici` = producer–consumer, `deney` = experiment,
+`ornek` = example, `sirali` = ordered.
 
-Linux (veya WSL), `gcc` ve `make` gereklidir.
+## Build and run
 
-```sh
-make                                          # derle
-./uretici_tuketici configs/ornek.cfg          # ödevdeki örnek yapılandırma
-./uretici_tuketici configs/deney3.cfg -v      # bütün olayları terminalde göster
-```
-
-| Seçenek | Anlamı |
-|---|---|
-| `-l dosya` | Günlük dosyası (varsayılan `calisma.log`) |
-| `-c dosya` | Sonuçları CSV dosyasına ekle |
-| `-v` | Bütün olayları terminale de yaz |
-
-`Ctrl+C` programı düzgün biçimde durdurur ve özet yine yazılır.
-
-## Testler ve deneyler
+You need Linux (or WSL), `gcc` and `make`.
 
 ```sh
-make test          # kısa doğruluk testleri
-make tsan          # ThreadSanitizer ile yarış durumu denetimi
-make deneyler      # bütün deneyler, sırayla (yaklaşık 6 dakika)
-make -j7 deneyler  # aynı deneyler, eşzamanlı (yaklaşık 1 dakika)
+make                                          # build
+./uretici_tuketici configs/ornek.cfg          # example config from the assignment
+./uretici_tuketici configs/deney3.cfg -v      # show every event in the terminal
 ```
 
-Sonuçlar `results/` klasörüne yazılır: `*.txt` terminal çıktısı, `*.log` tam
-günlük, `ozet.csv` özet tablo.
-
-## Yapılandırma dosyası
-
-```
-A[22]      // A tamponunun boyutu
-t:20       // çalışma süresi (saniye)
-P1>A       // P1, A'ya üretir
-A>C1       // C1, A'dan tüketir
-B>C3>A     // C3, B'den tüketir ve A'ya üretir
-P1:2       // P1'in aralığı (ms)
-```
-
-Deneyler için eklenen isteğe bağlı satırlar:
-
-| Satır | Anlamı |
+| Option | Meaning |
 |---|---|
-| `mode:normal` | Varsayılan. İş parçacığı aynı anda tek kilit tutar |
-| `mode:nested` | Aktarıcılar iki kilidi iç içe, aktarım yönünde alır (kilitlenebilir) |
-| `mode:ordered` | İki kilit iç içe ama herkes için aynı sırada alınır (kilitlenmez) |
-| `hold:2` | İç içe kipte ilk kilitten sonraki bekleme (ms) |
-| `detect:100` | Dedektörün denetim aralığı (ms) |
+| `-l file` | Log file (default: `calisma.log`) |
+| `-c file` | Append the results to a CSV file |
+| `-v` | Also print every event to the terminal |
 
-## Dosya düzeni
+`Ctrl+C` stops the program cleanly and still prints the summary.
 
-| Dosya | Görevi |
+## Tests and experiments
+
+```sh
+make test          # short correctness tests
+make tsan          # race condition check with ThreadSanitizer
+make deneyler      # all experiments, one after another (about 6 minutes)
+make -j7 deneyler  # the same experiments, in parallel (about 1 minute)
+```
+
+Results are written to `results/`: `*.txt` is the terminal output, `*.log` is
+the full log and `ozet.csv` is the summary table.
+
+## Configuration file
+
+```
+A[22]      // size of buffer A
+t:20       // run time (seconds)
+P1>A       // P1 produces into A
+A>C1       // C1 consumes from A
+B>C3>A     // C3 consumes from B and produces into A
+P1:2       // P1's interval (ms)
+```
+
+Optional lines added for the experiments:
+
+| Line | Meaning |
 |---|---|
-| `src/main.c` | Başlatma, süre yönetimi, kapanış |
-| `src/config.c` | Yapılandırma ayrıştırıcısı |
-| `src/producer.c`, `src/consumer.c` | İş parçacıkları |
-| `src/worker.c` | İş parçacıklarının ortak yardımcıları |
-| `src/buffer.c` | Sınırlı tampon |
-| `src/sync.c` | İzlenen mutex ve koşul değişkeni işlemleri |
-| `src/monitor.c` | "Kim neyi tutuyor / bekliyor" tablosu |
-| `src/deadlock.c` | Kilitlenme tespiti ve kurtarma |
-| `src/report.c` | Performans özeti ve doğruluk denetimi |
-| `src/common/` | Günlük, zaman ve hata yardımcıları |
-| `configs/` | Örnek ve deney yapılandırmaları |
-| `tests/` | Test betikleri ve bağımsız günlük denetleyicisi |
-| `docs/REPORT.pdf` | Teknik rapor |
+| `mode:normal` | Default. A thread holds only one lock at a time |
+| `mode:nested` | Relay threads nest two locks in the direction of the transfer (can deadlock) |
+| `mode:ordered` | Two nested locks, taken in the same order by every thread (no lock deadlock) |
+| `hold:2` | Wait after taking the first lock when locks are nested (ms) |
+| `detect:100` | How often the detector checks (ms) |
+
+A relay thread is a consumer that also produces, such as `C3` above.
+
+## File layout
+
+| File | Purpose |
+|---|---|
+| `src/main.c` | Startup, run time and shutdown |
+| `src/config.c` | Configuration parser |
+| `src/producer.c`, `src/consumer.c` | Producer and consumer threads |
+| `src/worker.c` | Helpers shared by the threads |
+| `src/buffer.c` | Bounded buffer |
+| `src/sync.c` | Tracked mutex and condition variable operations |
+| `src/monitor.c` | Table of which thread holds or waits for what |
+| `src/deadlock.c` | Deadlock detection and recovery |
+| `src/report.c` | Performance summary and correctness check |
+| `src/common/` | Logging, time and error helpers |
+| `configs/` | Example and experiment configurations |
+| `tests/` | Test scripts and an independent log checker |
+| `results/` | Outputs of the experiments and tests |
+| `docs/REPORT.pdf` | Technical report (in Turkish) |
