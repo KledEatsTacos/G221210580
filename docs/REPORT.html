@@ -20,7 +20,7 @@ pre { font: 8.1pt/1.45 Consolas, monospace; background:#f5f6f8; padding:7pt 9pt;
 <h1 style="margin-top:0">1. Giriş</h1>
 <p>Bu projede, üretici ve tüketici iş parçacıklarının sınırlı tamponlar üzerinden veri aktardığı bir sistem C diliyle geliştirilmiştir. Sistemin yapısı (tampon boyutları, bağlantılar, süreler) bir yapılandırma dosyasından okunur. Ayrı bir dedektör iş parçacığı çalışmayı izler; kilitlenme oluştuğunda bunu bulur, kullanıcıya gösterir ve sistemi yeniden çalışır duruma getirir.</p>
 <p>Çalışmanın üç temel sonucu şunlardır:</p>
-<ul><li>Senkronizasyon doğrudur: beş zorunlu deneyde ve ek senaryolarda hiçbir öğe kaybolmamış veya iki kez tüketilmemiştir. Bu sonuç üç bağımsız yöntemle denetlenmiştir (Bölüm 3.3).</li>
+<ul><li>Senkronizasyon doğrudur: beş zorunlu deneyde hiçbir öğe kaybolmamış veya iki kez tüketilmemiştir. Ek tampon kilitlenmesi senaryosunda ise kilitlenmeleri çözmek için 98 öğe bilerek bırakılmıştır (Bölüm 5). Sonuçlar üç bağımsız yöntemle denetlenmiştir (Bölüm 3.3).</li>
 <li>Kilitler zıt sırada alındığında kilitlenme oluşmuş ve 60 saniyede 15 kez tespit edilmiştir. Aynı yük, kilitler sabit sırada alınarak çalıştırıldığında hiç kilitlenme görülmemiştir.</li>
 <li>Bağlantı yapısındaki döngü (A→B→A) tek başına kilitlenme anlamına gelmez. Deney 5'te böyle bir döngü vardır, ancak sistem 60 saniye boyunca kilitlenmeden çalışmıştır.</li></ul>
 
@@ -39,7 +39,7 @@ pre { font: 8.1pt/1.45 Consolas, monospace; background:#f5f6f8; padding:7pt 9pt;
 <h2>2.2. Sınırlı tampon</h2>
 <p>Tampon, dairesel bir dizi üzerinde ilk giren ilk çıkar (FIFO) sırasıyla çalışır; ekleme ve çıkarma sabit sürede yapılır. Her öğeyle birlikte tampona giriş zamanı da saklanır ve öğelerin tamponda ne kadar beklediği ölçülür.</p>
 <h2>2.3. Yapılandırma ayrıştırıcısı</h2>
-<p>Ayrıştırıcı, ödevde verilen biçimi açıklama satırlarıyla birlikte okur. Satırların sırası önemli değildir. Tanımsız tampon, eksik süre, yinelenen bağlantı, üçten az iş parçacığı gibi hatalar satır numarasıyla bildirilir ve program başlatılmaz. Deneyler için üç isteğe bağlı ayar eklenmiştir: kilitleme kipi (tek kilit, iç içe, sabit sıralı), ilk kilitten sonraki bekleme süresi ve dedektör aralığı.</p>
+<p>Ayrıştırıcı, ödevde verilen biçimi açıklama satırlarıyla birlikte okur. Satırların sırası önemli değildir. Tanımsız tampon, eksik süre ve yinelenen bağlantı gibi hatalar satır numarasıyla bildirilir; üçten az iş parçacığı tanımlanması da hatadır. Hatalı bir dosyayla program başlatılmaz. Deneyler için üç isteğe bağlı ayar eklenmiştir: kilitleme kipi (tek kilit, iç içe, sabit sıralı), ilk kilitten sonraki bekleme süresi ve dedektör aralığı.</p>
 <h2>2.4. Günlük</h2>
 <p>Üretim, tüketim, kilit alma, kilit bırakma, bekleme, çekişme ve kilitlenme olayları zaman damgasıyla dosyaya yazılır. Yüksek yükte bir dakikada 19 MB günlük oluştuğundan terminalde yalnızca önemli olaylar ve çalışma sonu özeti gösterilir.</p>
 
@@ -51,7 +51,7 @@ pre { font: 8.1pt/1.45 Consolas, monospace; background:#f5f6f8; padding:7pt 9pt;
 <p>Kilitlenmiş bir iş parçacığı olağan kilit alma çağrısının içinde sonsuza dek kalır ve dışarıdan kurtarılamaz. Bu nedenle beklemeler kısa dilimlerle yapılır (kilit için 20 ms, koşul için 50 ms). Her dilimin sonunda sürenin dolup dolmadığı ve iş parçacığının kurban seçilip seçilmediği denetlenir. Kilit dilim dolmadan boşalırsa iş parçacığı hemen uyandığı için bu yöntem normal çalışmayı yavaşlatmaz.</p>
 <h2>3.3. Doğruluğun gösterilmesi</h2>
 <p>Yarış durumları her çalıştırmada ortaya çıkmayabilir. Bu yüzden doğruluk birbirinden bağımsız üç yolla denetlenmiştir:</p>
-<ol><li><b>Öğe korunumu.</b> Çalışma sonunda her tampon için eklenen ve çıkarılan öğelerin sayısı ve toplamı, tamponda kalanlarla karşılaştırılır. Sistem genelinde de üretilen öğe sayısı; tüketilen, tamponda kalan ve elde kalan öğelerin toplamına eşit olmalıdır. Bütün deneylerde eşitlik sağlanmıştır (ör. Deney 2: 59.376 üretilen = 59.365 tüketilen + 11 tamponda).</li>
+<ol><li><b>Öğe korunumu.</b> Çalışma sonunda her tampon için eklenen ve çıkarılan öğelerin sayısı ve toplamı, tamponda kalanlarla karşılaştırılır. Sistem genelinde de üretilen öğe sayısı; tüketilen, tamponda kalan ve elde kalan ya da bırakılan öğelerin toplamına eşit olmalıdır. Bütün deneylerde eşitlik sağlanmıştır (ör. Deney 2: 59.376 üretilen = 59.365 tüketilen + 11 tamponda).</li>
 <li><b>Günlüğün yeniden oynatılması.</b> Ayrı bir betik günlüğü baştan sona okur ve şunları denetler: kilit yalnızca boştayken alınmış mı, yalnızca sahibi bırakmış mı, tampona yalnızca kilit sahibi mi erişmiş, FIFO sırası korunmuş mu? Deney 2'de 121.209 kilit alma ve 118.741 tampon işlemi denetlenmiş, hata bulunmamıştır.</li>
 <li><b>ThreadSanitizer.</b> Bütün senaryolar bu araçla 5'er saniye çalıştırılmış, yarış durumu bulunmamıştır.</li></ol>
 <p>Denetimlerin gerçekten hata yakaladığını görmek için ekleme işlemi geçici olarak kritik bölgenin dışına alınmıştır. Bu bozuk sürümde ThreadSanitizer 23 yarış uyarısı vermiş, günlük denetimi de başarısız olmuştur.</p>
@@ -78,7 +78,7 @@ pre { font: 8.1pt/1.45 Consolas, monospace; background:#f5f6f8; padding:7pt 9pt;
 <h2>4.3. Bloke iş parçacıkları ve kaynak çekişmesi</h2>
 <p>Dedektör ayrıca bir saniyeden uzun süredir bekleyen iş parçacıklarını ve aynı kilidi bekleyen iki veya daha çok iş parçacığını günlüğe yazar. Bunlar tek başına kilitlenme değildir, ancak darboğazları görünür kılar.</p>
 <h2>4.4. Kurtarma</h2>
-<p>Döngüden bir <i>kurban</i> seçilir: daha önce en az kurban seçilmiş olan, eşitlikte en son beklemeye başlayan iş parçacığı. Kurban beklemekten vazgeçer, tuttuğu kilidi bırakır ve 1–10 ms arasında rastgele bir süre sonra yeniden dener. Öğe kaynak tampondan henüz çıkarılmadığı için kaybolmaz. Kurtarma olmasaydı sistem ilk kilitlenmede (0,1. saniye) dururdu ve kilitlenme sıklığı ölçülemezdi.</p>
+<p>Döngüden bir <i>kurban</i> seçilir: daha önce en az kurban seçilmiş olan, eşitlikte en son beklemeye başlayan iş parçacığı. Kurban beklemekten vazgeçer, tuttuğu kilidi bırakır ve 1–10 ms arasında rastgele bir süre sonra yeniden dener. Öğe kaynak tampondan henüz çıkarılmadığı için kaybolmaz. Kurtarma olmasaydı sistem Deney 3'te başlangıçtan yaklaşık 3 ms sonra, ilk kilitlenmede dururdu ve kilitlenme sıklığı ölçülemezdi.</p>
 
 <h1>5. Deneyler</h1>
 <p>Deneyler Ubuntu 24.04 (WSL2, 16 mantıksal işlemci) üzerinde, her biri 60 saniye olacak şekilde yapılmıştır. İş parçacıkları zamanın çoğunu uyuyarak geçirdiği için deneyler eşzamanlı çalıştırılmıştır. Bunun sonucu etkilemediğini görmek için Deney 2 ayrıca tek başına 12 saniye çalıştırılmıştır: verim tek başına 983,7, eşzamanlı 989,2 öğe/sn'dir (fark %0,6).</p>
@@ -90,8 +90,8 @@ pre { font: 8.1pt/1.45 Consolas, monospace; background:#f5f6f8; padding:7pt 9pt;
 <tr><td>3s – Sabit sıra</td><td>4 × 10 ms</td><td>5 × 10 ms</td><td>A[5], B[5]</td><td>Deney 3 ile aynı, kilitler hep önce A sonra B</td></tr>
 <tr><td>4 – Darboğaz</td><td>4 × 50 ms</td><td>10 × 10 ms</td><td>A[5]</td><td>Hepsi A üzerinden</td></tr>
 <tr><td>5 – Döngüsel</td><td>2 × 100 ms</td><td>10 × 10 ms</td><td>A[5], B[5]</td><td>Üreticiler→A; 2 tüketici A→B; 6 tüketici B→A; 2 tüketici A</td></tr></table>
-<p>Deney 3'te kilitlenme yapay olarak oluşturulmuştur. C1 ve C2, öğeyi iki kilidi birden tutarak aktarır: C1 önce A'nın, C2 önce B'nin kilidini alır. İlk kilitten sonra 2 ms beklenmesi çakışma olasılığını artırır. İkisi aynı anda ilk kilidini alırsa döngü kapanır.</p>
-<p>Zorunlu deneylere ek olarak, son tüketicisi olmayan küçük bir döngü (A[2]→B[2]→A) 10 saniye çalıştırılmıştır. Burada iş parçacıkları kilit değil, birbirinin tamponunda <i>yer</i> bekler. Dedektör bu tür kilitlenmeyi de bulmuş (98 kez) ve elde tutulan bir öğeyi bırakarak çözmüştür.</p>
+<p>Deney 3'te kilitlenme yapay olarak oluşturulmuştur. C1 ve C2, öğeyi iki kilidi birden tutarak aktarır: C1 önce A'nın, C2 önce B'nin kilidini alır. İlk kilitten sonra 2 ms beklenmesi çakışma olasılığını artırır. İkisi aynı anda ilk kilidini alırsa döngü kapanır. Aktarım o an yapılamıyorsa (kaynak boş veya hedef dolu) iki kilit de bırakılır. Bu durumda C1 ve C2, koşul değişkeninde uyandırılmayı beklemez; 10 ms uyuyup yeniden dener. Deney 3 ve 3s'te bu süre de yer veya veri beklemesi olarak sayılmıştır.</p>
+<p>Zorunlu deneylere ek olarak, son tüketicisi olmayan küçük bir döngü (A[2]→B[2]→A) 10 saniye çalıştırılmıştır. Burada iş parçacıkları kilit değil, birbirinin tamponunda <i>yer</i> bekler. Dedektör bu tür kilitlenmeyi de bulmuş (98 kez) ve her seferinde elde tutulan bir öğeyi bırakarak çözmüştür.</p>
 
 <h1>6. Performans Değerlendirmesi</h1>
 <p class="cap">Tablo 2. Ölçüm sonuçları. Süreler ms'dir; “bloke” iş parçacığı başına bekleyerek geçen zamanın, “çekişme” meşgul bulunan kilitlerin oranıdır. CPU tek çekirdeğe göredir.</p>
@@ -115,7 +115,7 @@ pre { font: 8.1pt/1.45 Consolas, monospace; background:#f5f6f8; padding:7pt 9pt;
 <p>Bu deney iş dağılımının eşit olmadığını da göstermiştir: B'yi tüketen altı iş parçacığından ikisi 460'tan fazla, ikisi en çok 2 öğe işlemiştir. Koşul değişkeni bir bekleyeni uyandırır, ancak bekleyenler arasında adil bir sıra garanti etmez. En uzun veri beklemesi 46,6 saniyeye ulaşmıştır. Bu bir kilitlenme değildir; dedektör de bu iş parçacıklarını yalnızca “uzun süredir bekliyor” olarak bildirmiştir.</p>
 
 <h1>7. Sonuç</h1>
-<p>Geliştirilen sistem, farklı yükler altında öğe kaybı ve yarış durumu olmadan çalışmıştır. Verim, uyku süreleriyle belirlenen kuramsal sınıra çok yakındır; mutex ve koşul değişkenlerinin getirdiği ek yük bu yüklerde ihmal edilebilir düzeydedir (CPU kullanımı %3,5'in altında).</p>
+<p>Geliştirilen sistem beş zorunlu deneyde hiçbir öğe kaybetmeden çalışmış, testlerde yarış durumu bulunmamıştır. Deney 1, 2, 4 ve 5'te verim, uyku süreleriyle belirlenen kuramsal sınırın yaklaşık %99'una ulaşmıştır; mutex ve koşul değişkenlerinin getirdiği ek yük bu yüklerde ihmal edilebilir düzeydedir (CPU kullanımı %3,5'in altında).</p>
 <p>Deney 3, aynı işi yapan iki tasarım arasındaki farkı açıkça göstermiştir: kilitlerin zıt sırada alınması düzenli kilitlenmeye yol açarken sabit bir kilit sırası sorunu tümüyle ortadan kaldırmıştır. Tespit ve kurtarma sistemi ayakta tutar, ancak her kilitlenme bütün iş parçacıklarını onlarca milisaniye durdurur. Bu nedenle uygulamada önce önleme, güvenlik ağı olarak tespit tercih edilmelidir.</p>
 <p>Çalışmanın sınırları da vardır. Hesaplama uyku ile benzetildiği için gerçek işlemci yükü altındaki davranış ölçülmemiştir. Tespit gecikmesi denetim aralığına bağlıdır; aralık kısaltılırsa gecikme azalır, denetim yükü artar. Ayrıca bekleyen iş parçacıkları arasında adalet sağlanmamaktadır; bir sonraki adım, sıralı uyandırma ile bu dengesizliği gidermek olabilir.</p>
 </body></html>
