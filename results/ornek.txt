@@ -1,0 +1,47 @@
+=== YAPILANDIRMA ===
+Süre: 20 sn | Kip: normal (tek kilit) | Dedektör aralığı: 100 ms
+Tamponlar: A[22] B[12]
+İş parçacıkları:
+  P1>A (2 ms)
+  P2>A (3 ms)
+  P3>B (2 ms)
+  A>C1 (2 ms)
+  B>C2 (3 ms)
+  B>C3>A (2 ms)
+
+
+=== SONUÇ (20.05 sn) ===
+--- İş parçacıkları ---
+Kim    Uretilen Tuketilen  Kilit(ms)    Yer(ms)   Veri(ms)  Bloke(%)  Kurban
+P1         3579         0       69.8    12398.1        0.0      62.2       0
+P2         2519         0        0.0    12178.5        0.0      60.7       0
+P3         9464         0        4.0        0.0        0.0       0.0       0
+C1            0      9376       14.9        0.0        2.1       0.1       0
+C2            0      6162        1.7        0.0      798.7       4.0       0
+C3         3300      3301       46.3    12192.3      756.1      64.8       0
+
+--- Tamponlar ---
+Ad    Boyut   Eklenen Cikarilan  Kalan   OrtDolu EnCokDolu  OgeBekl(ms) EnCokBekl
+A        22      9398      9376     22     21.99        22       46.780         1
+B        12      9464      9463      1      0.80         6        1.582         0
+
+--- Performans ---
+Verim (sistemi terk eden öğe)     : 775.0 öğe/sn (15538 öğe)
+Verim (bütün tüketim işlemleri)   : 939.6 işlem/sn (18839 işlem)
+İşlem başına ortalama bekleme     : 1.020 ms
+  Kilit bekleme                   : 2771 kez, ort 0.049 ms, en çok 0.7 ms
+  Tamponda yer bekleme            : 7398 kez, ort 4.970 ms, en çok 50.2 ms
+  Tamponda veri bekleme           : 2176 kez, ort 0.715 ms, en çok 5.9 ms
+İş parçacığı başına bloke süresi  : ort 6.41 sn (%32.0)
+Kilit çekişme oranı               : %5.86 (2771 / 47278 kilit alma)
+CPU kullanımı (tek çekirdeğe göre): %5.17
+
+--- Kilitlenme ---
+Kilitlenme sayısı                 : 0 (0.0 / dakika)
+1 sn'den uzun bloke olma          : 0 kez
+
+--- Senkronizasyon doğruluğu ---
+A: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+B: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+Öğe korunumu: 15562 üretilen = 15538 tüketilen + 23 tamponda + 1 elde/bırakılan: DOGRU
+Genel sonuç: BASARILI

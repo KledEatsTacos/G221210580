@@ -1,0 +1,3 @@
+# Betikler ve kaynaklar Linux satır sonlarıyla saklanır.
+* text=auto eol=lf
+*.pdf binary

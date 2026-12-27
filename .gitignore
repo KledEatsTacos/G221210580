@@ -1,0 +1,4 @@
+build/
+uretici_tuketici
+uretici_tuketici_tsan
+*.log

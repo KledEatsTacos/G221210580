@@ -1,0 +1,73 @@
+=== YAPILANDIRMA ===
+Süre: 60 sn | Kip: normal (tek kilit) | Dedektör aralığı: 100 ms
+Tamponlar: A[20]
+İş parçacıkları:
+  P1>A (10 ms)
+  P2>A (10 ms)
+  P3>A (10 ms)
+  P4>A (10 ms)
+  P5>A (10 ms)
+  P6>A (10 ms)
+  P7>A (10 ms)
+  P8>A (10 ms)
+  P9>A (10 ms)
+  P10>A (10 ms)
+  A>C1 (10 ms)
+  A>C2 (10 ms)
+  A>C3 (10 ms)
+  A>C4 (10 ms)
+  A>C5 (10 ms)
+  A>C6 (10 ms)
+  A>C7 (10 ms)
+  A>C8 (10 ms)
+  A>C9 (10 ms)
+  A>C10 (10 ms)
+
+
+=== SONUÇ (60.01 sn) ===
+--- İş parçacıkları ---
+Kim    Uretilen Tuketilen  Kilit(ms)    Yer(ms)   Veri(ms)  Bloke(%)  Kurban
+P1         5937         0       77.4        0.0        0.0       0.1       0
+P2         5937         0       55.1        0.0        0.0       0.1       0
+P3         5936         0       72.5        0.0        0.0       0.1       0
+P4         5938         0       52.9        0.0        0.0       0.1       0
+P5         5939         0       56.7        0.0        0.0       0.1       0
+P6         5938         0       34.3        0.0        0.0       0.1       0
+P7         5939         0       54.4        0.0        0.0       0.1       0
+P8         5939         0       32.8        0.0        0.0       0.1       0
+P9         5937         0       58.8        0.0        0.0       0.1       0
+P10        5936         0       36.7        0.0        0.0       0.1       0
+C1            0      5937       62.6        0.0       26.0       0.1       0
+C2            0      5937       60.8        0.0       25.7       0.1       0
+C3            0      5937       68.8        0.0       21.2       0.2       0
+C4            0      5935       57.6        0.0       29.2       0.1       0
+C5            0      5936       59.7        0.0       18.5       0.1       0
+C6            0      5937       56.5        0.0       16.9       0.1       0
+C7            0      5935       81.6        0.0       20.8       0.2       0
+C8            0      5937       58.5        0.0       26.7       0.1       0
+C9            0      5938       55.9        0.0       17.8       0.1       0
+C10           0      5936       66.7        0.0       27.7       0.2       0
+
+--- Tamponlar ---
+Ad    Boyut   Eklenen Cikarilan  Kalan   OrtDolu EnCokDolu  OgeBekl(ms) EnCokBekl
+A        20     59376     59365     11      3.88        19        3.912        13
+
+--- Performans ---
+Verim (sistemi terk eden öğe)     : 989.2 öğe/sn (59365 öğe)
+Verim (bütün tüketim işlemleri)   : 989.2 işlem/sn (59365 işlem)
+İşlem başına ortalama bekleme     : 0.012 ms
+  Kilit bekleme                   : 14681 kez, ort 0.079 ms, en çok 9.0 ms
+  Tamponda yer bekleme            : 0 kez, ort 0.000 ms, en çok 0.0 ms
+  Tamponda veri bekleme           : 2468 kez, ort 0.093 ms, en çok 10.0 ms
+İş parçacığı başına bloke süresi  : ort 0.07 sn (%0.1)
+Kilit çekişme oranı               : %12.11 (14681 / 121209 kilit alma)
+CPU kullanımı (tek çekirdeğe göre): %3.40
+
+--- Kilitlenme ---
+Kilitlenme sayısı                 : 0 (0.0 / dakika)
+1 sn'den uzun bloke olma          : 0 kez
+
+--- Senkronizasyon doğruluğu ---
+A: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+Öğe korunumu: 59376 üretilen = 59365 tüketilen + 11 tamponda + 0 elde/bırakılan: DOGRU
+Genel sonuç: BASARILI

@@ -1,0 +1,150 @@
+=== YAPILANDIRMA ===
+Süre: 60 sn | Kip: normal (tek kilit) | Dedektör aralığı: 100 ms
+Tamponlar: A[5]
+İş parçacıkları:
+  P1>A (50 ms)
+  P2>A (50 ms)
+  P3>A (50 ms)
+  P4>A (50 ms)
+  A>C1 (10 ms)
+  A>C2 (10 ms)
+  A>C3 (10 ms)
+  A>C4 (10 ms)
+  A>C5 (10 ms)
+  A>C6 (10 ms)
+  A>C7 (10 ms)
+  A>C8 (10 ms)
+  A>C9 (10 ms)
+  A>C10 (10 ms)
+
+[  0.000514] KILIT-AL   C1   R_A kilidini aldı
+[  0.000515] BEKLEME    C1   A boş (0/5), veri gelmesini bekliyor
+[  0.000516] KILIT-BRK  C1   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000543] KILIT-AL   C2   R_A kilidini aldı
+[  0.000545] BEKLEME    C2   A boş (0/5), veri gelmesini bekliyor
+[  0.000545] KILIT-BRK  C2   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000620] KILIT-AL   C3   R_A kilidini aldı
+[  0.000621] BEKLEME    C3   A boş (0/5), veri gelmesini bekliyor
+[  0.000622] KILIT-BRK  C3   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000716] KILIT-AL   C4   R_A kilidini aldı
+[  0.000717] BEKLEME    C4   A boş (0/5), veri gelmesini bekliyor
+[  0.000718] KILIT-BRK  C4   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000776] KILIT-AL   C5   R_A kilidini aldı
+[  0.000777] BEKLEME    C5   A boş (0/5), veri gelmesini bekliyor
+[  0.000777] KILIT-BRK  C5   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000841] KILIT-AL   C6   R_A kilidini aldı
+[  0.000842] BEKLEME    C6   A boş (0/5), veri gelmesini bekliyor
+[  0.000842] KILIT-BRK  C6   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000882] KILIT-AL   C7   R_A kilidini aldı
+[  0.000883] BEKLEME    C7   A boş (0/5), veri gelmesini bekliyor
+[  0.000883] KILIT-BRK  C7   R_A kilidini bıraktı (koşul beklemesi)
+[  0.000980] KILIT-AL   C8   R_A kilidini aldı
+[  0.000982] BEKLEME    C8   A boş (0/5), veri gelmesini bekliyor
+[  0.000982] KILIT-BRK  C8   R_A kilidini bıraktı (koşul beklemesi)
+[  0.001011] KILIT-AL   C9   R_A kilidini aldı
+[  0.001012] BEKLEME    C9   A boş (0/5), veri gelmesini bekliyor
+[  0.001012] KILIT-BRK  C9   R_A kilidini bıraktı (koşul beklemesi)
+[  0.001062] KILIT-AL   C10  R_A kilidini aldı
+[  0.001063] BEKLEME    C10  A boş (0/5), veri gelmesini bekliyor
+[  0.001063] KILIT-BRK  C10  R_A kilidini bıraktı (koşul beklemesi)
+[  0.050431] KILIT-AL   P2   R_A kilidini aldı
+[  0.050436] URETIM     P2   A <- 200000001 (1/5)
+[  0.050448] BEKLEME    P1   R_A kilidini bekliyor (kilit meşgul)
+[  0.050461] KILIT-BRK  P2   R_A kilidini bıraktı
+[  0.050479] KILIT-AL   P3   R_A kilidini aldı
+[  0.050483] URETIM     P3   A <- 300000001 (2/5)
+[  0.050514] KILIT-BRK  P3   R_A kilidini bıraktı
+[  0.050523] KILIT-AL   C2   R_A kilidini aldı (uyandı)
+[  0.050525] TUKETIM    C2   A -> 200000001 (1/5)
+[  0.050526] KILIT-BRK  C2   R_A kilidini bıraktı
+[  0.050540] KILIT-AL   P1   R_A kilidini aldı
+[  0.050543] URETIM     P1   A <- 100000001 (2/5)
+[  0.050582] BEKLEME    P4   R_A kilidini bekliyor (kilit meşgul)
+[  0.050592] KILIT-BRK  P1   R_A kilidini bıraktı
+[  0.050629] KILIT-AL   C3   R_A kilidini aldı (uyandı)
+[  0.050632] TUKETIM    C3   A -> 300000001 (1/5)
+[  0.050633] KILIT-BRK  C3   R_A kilidini bıraktı
+[  0.050661] KILIT-AL   P4   R_A kilidini aldı
+[  0.050662] URETIM     P4   A <- 400000001 (2/5)
+[  0.050679] KILIT-BRK  P4   R_A kilidini bıraktı
+[  0.050690] KILIT-AL   C4   R_A kilidini aldı (uyandı)
+[  0.050692] TUKETIM    C4   A -> 100000001 (1/5)
+[  0.050693] KILIT-BRK  C4   R_A kilidini bıraktı
+[  0.050705] KILIT-AL   C1   R_A kilidini aldı (uyandı)
+[  0.050707] TUKETIM    C1   A -> 400000001 (0/5)
+[  0.050708] KILIT-BRK  C1   R_A kilidini bıraktı
+[  0.060618] KILIT-AL   C2   R_A kilidini aldı
+[  0.060621] BEKLEME    C2   A boş (0/5), veri gelmesini bekliyor
+[  0.060622] KILIT-BRK  C2   R_A kilidini bıraktı (koşul beklemesi)
+[  0.060760] KILIT-AL   C3   R_A kilidini aldı
+[  0.060763] BEKLEME    C3   A boş (0/5), veri gelmesini bekliyor
+[  0.060763] KILIT-BRK  C3   R_A kilidini bıraktı (koşul beklemesi)
+[  0.060769] KILIT-AL   C4   R_A kilidini aldı
+[  0.060771] BEKLEME    C4   A boş (0/5), veri gelmesini bekliyor
+[  0.060772] KILIT-BRK  C4   R_A kilidini bıraktı (koşul beklemesi)
+[  0.060809] KILIT-AL   C1   R_A kilidini aldı
+[  0.060810] BEKLEME    C1   A boş (0/5), veri gelmesini bekliyor
+[  0.060811] KILIT-BRK  C1   R_A kilidini bıraktı (koşul beklemesi)
+[  0.100564] KILIT-AL   P2   R_A kilidini aldı
+[  0.100568] URETIM     P2   A <- 200000002 (1/5)
+[  0.100572] KILIT-BRK  P2   R_A kilidini bıraktı
+[  0.100592] KILIT-AL   C5   R_A kilidini aldı (uyandı)
+[  0.100595] TUKETIM    C5   A -> 200000002 (0/5)
+[  0.100596] KILIT-BRK  C5   R_A kilidini bıraktı
+[  0.100679] KILIT-AL   P1   R_A kilidini aldı
+[  0.100681] URETIM     P1   A <- 100000002 (1/5)
+[  0.100696] KILIT-BRK  P1   R_A kilidini bıraktı
+[  0.100707] KILIT-AL   C7   R_A kilidini aldı (uyandı)
+[  0.100709] TUKETIM    C7   A -> 100000002 (0/5)
+[  0.100709] KILIT-BRK  C7   R_A kilidini bıraktı
+[  0.100742] KILIT-AL   P3   R_A kilidini aldı
+[  0.100744] URETIM     P3   A <- 300000002 (1/5)
+[  0.100762] KILIT-BRK  P3   R_A kilidini bıraktı
+[  0.100771] KILIT-AL   P4   R_A kilidini aldı
+[  0.100773] URETIM     P4   A <- 400000002 (2/5)
+[  0.100786] KILIT-BRK  P4   R_A kilidini bıraktı
+[  0.100826] KILIT-AL   C8   R_A kilidini aldı (uyandı)
+[  0.100828] TUKETIM    C8   A -> 300000002 (1/5)
+[  0.100828] KILIT-BRK  C8   R_A kilidini bıraktı
+[  0.100834] KILIT-AL   C6   R_A kilidini aldı (uyandı)
+[  0.100835] TUKETIM    C6   A -> 400000002 (0/5)
+[  0.100836] KILIT-BRK  C6   R_A kilidini bıraktı
+[  0.110693] KILIT-AL   C5   R_A kilidini aldı
+[  0.110696] BEKLEME    C5   A boş (0/5), veri gelmesini bekliyor
+[  0.110697] KILIT-BRK  C5   R_A kilidini bıraktı (koşul beklemesi)
+[  0.110749] KILIT-AL   C7   R_A kilidini aldı
+[  0.110751] BEKLEME    C7   A boş (0/5), veri gelmesini bekliyor
+[  0.110752] KILIT-BRK  C7   R_A kilidini bıraktı (koşul beklemesi)
+[  0.110882] KILIT-AL   C8   R_A kilidini aldı
+[  0.110884] BEKLEME    C8   A boş (0/5), veri gelmesini bekliyor
+[  0.110885] KILIT-BRK  C8   R_A kilidini bıraktı (koşul beklemesi)
+[  0.110894] KILIT-AL   C6   R_A kilidini aldı
+[  0.110896] BEKLEME    C6   A boş (0/5), veri gelmesini bekliyor
+[  0.110896] KILIT-BRK  C6   R_A kilidini bıraktı (koşul beklemesi)
+[  0.150647] KILIT-AL   P2   R_A kilidini aldı
+[  0.150651] URETIM     P2   A <- 200000003 (1/5)
+[  0.150665] KILIT-BRK  P2   R_A kilidini bıraktı
+[  0.150699] KILIT-AL   C10  R_A kilidini aldı (uyandı)
+[  0.150705] TUKETIM    C10  A -> 200000003 (0/5)
+[  0.150707] KILIT-BRK  C10  R_A kilidini bıraktı
+[  0.150779] KILIT-AL   P1   R_A kilidini aldı
+[  0.150782] URETIM     P1   A <- 100000003 (1/5)
+[  0.150794] KILIT-BRK  P1   R_A kilidini bıraktı
+[  0.150837] KILIT-AL   C9   R_A kilidini aldı (uyandı)
+[  0.150839] TUKETIM    C9   A -> 100000003 (0/5)
+[  0.150840] KILIT-BRK  C9   R_A kilidini bıraktı
+[  0.150848] KILIT-AL   P3   R_A kilidini aldı
+[  0.150849] URETIM     P3   A <- 300000003 (1/5)
+[  0.150863] KILIT-BRK  P3   R_A kilidini bıraktı
+[  0.150875] KILIT-AL   C5   R_A kilidini aldı (uyandı)
+[  0.150876] TUKETIM    C5   A -> 300000003 (0/5)
+[  0.150877] KILIT-BRK  C5   R_A kilidini bıraktı
+[  0.150882] KILIT-AL   P4   R_A kilidini aldı
+[  0.150884] URETIM     P4   A <- 400000003 (1/5)
+[  0.150896] KILIT-BRK  P4   R_A kilidini bıraktı
+[  0.150905] KILIT-AL   C2   R_A kilidini aldı (uyandı)
+[  0.150907] TUKETIM    C2   A -> 400000003 (0/5)
+[  0.150908] KILIT-BRK  C2   R_A kilidini bıraktı
+[  0.160866] KILIT-AL   C10  R_A kilidini aldı
+[  0.160870] BEKLEME    C10  A boş (0/5), veri gelmesini bekliyor
+[  0.160871] KILIT-BRK  C10  R_A kilidini bıraktı (koşul beklemesi)

@@ -1,0 +1,22 @@
+sh tests/test.sh ./uretici_tuketici
+== Senaryolar (5 sn, eszamanli) ==
+ek_tampon_kilitlenmesi: kilitlenme=48 | 449 kilit alma, 129 ekleme, 125 cikarma denetlendi: DOGRU
+deney4: kilitlenme=0 | 1208 kilit alma, 396 ekleme, 396 cikarma denetlendi: DOGRU
+deney1: kilitlenme=0 | 2272 kilit alma, 988 ekleme, 988 cikarma denetlendi: DOGRU
+deney5: kilitlenme=0 | 902 kilit alma, 294 ekleme, 294 cikarma denetlendi: DOGRU
+deney3: kilitlenme=2 | 4641 kilit alma, 1330 ekleme, 1320 cikarma denetlendi: DOGRU
+deney3_sirali: kilitlenme=0 | 5099 kilit alma, 1453 ekleme, 1443 cikarma denetlendi: DOGRU
+deney2: kilitlenme=0 | 10530 kilit alma, 4940 ekleme, 4939 cikarma denetlendi: DOGRU
+ornek: kilitlenme=0 | 11968 kilit alma, 4756 ekleme, 4732 cikarma denetlendi: DOGRU
+== Yapilandirma ayristiricisi ==
+ayristirici reddetti: suresi olmayan tuketici
+ayristirici reddetti: tanimsiz tampon
+ayristirici reddetti: uc is parcacigindan az
+ayristirici reddetti: sifir boyutlu tampon
+ayristirici reddetti: sayi olmayan sure
+ayristirici reddetti: yinelenen baglanti
+ayristirici reddetti: calisma suresi yok
+ayristirici reddetti: ayni tampona aktarim
+ayristirici reddetti: anlamsiz satir
+ayristirici kabul etti: CRLF ve bosluklar
+SONUC: BUTUN TESTLER BASARILI

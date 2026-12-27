@@ -1,0 +1,24 @@
+[  0.010426] BEKLEME    P4   R_B kilidini bekliyor (kilit meşgul)
+[  0.100270] KILITLENME DED  #1 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 97.5 ms sonra)
+[  0.100285] KILITLENME DED    Döngü  : C1 --[R_B kilidi]--> C2 --[R_A kilidi]--> C1
+[  0.100288] KILITLENME DED    Bloke  : 9 iş parçacığı ilerleyemiyor: P1 P2 P3 P4 C1 C2 C3 C4 C5
+[  0.100289] KURTARMA   DED    Kurban : C2 (beklemesi iptal edildi, tuttuğu kaynağı bırakacak)
+[  0.100291] CEKISME    DED  R_A kilidini 5 iş parçacığı bekliyor (sahibi: C1)
+--
+[ 39.903827] BEKLEME    P3   R_B kilidini bekliyor (kilit meşgul)
+[ 39.936588] KILITLENME DED  #10 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 36.4 ms sonra)
+[ 39.936596] KILITLENME DED    Döngü  : C1 --[R_B kilidi]--> C2 --[R_A kilidi]--> C1
+[ 39.936598] KILITLENME DED    Bloke  : 9 iş parçacığı ilerleyemiyor: P1 P2 P3 P4 C1 C2 C3 C4 C5
+[ 39.936599] KURTARMA   DED    Kurban : C1 (beklemesi iptal edildi, tuttuğu kaynağı bırakacak)
+[ 39.936600] CEKISME    DED  R_A kilidini 5 iş parçacığı bekliyor (sahibi: C1)
+--
+[ 41.887502] BEKLEME    P4   R_B kilidini bekliyor (kilit meşgul)
+[ 41.938424] KILITLENME DED  #11 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 56.9 ms sonra)
+[ 41.938429] KILITLENME DED    Döngü  : C1 --[R_B kilidi]--> C2 --[R_A kilidi]--> C1
+[ 41.938430] KILITLENME DED    Bloke  : 9 iş parçacığı ilerleyemiyor: P1 P2 P3 P4 C1 C2 C3 C4 C5
+[ 41.938431] KURTARMA   DED    Kurban : C2 (beklemesi iptal edildi, tuttuğu kaynağı bırakacak)
+[ 41.938432] CEKISME    DED  R_A kilidini 5 iş parçacığı bekliyor (sahibi: C1)
+--
+[ 42.676968] BEKLEME    C2   R_A kilidini bekliyor (kilit meşgul)
+[ 42.739254] KILITLENME DED  #12 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 62.3 ms sonra)
+[ 42.739279] KILITLENME DED    Döngü  : C1 --[R_B kilidi]--> C2 --[R_A kilidi]--> C1

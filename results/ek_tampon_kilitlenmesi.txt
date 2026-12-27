@@ -1,0 +1,57 @@
+=== YAPILANDIRMA ===
+Süre: 10 sn | Kip: normal (tek kilit) | Dedektör aralığı: 100 ms
+Tamponlar: A[2] B[2]
+İş parçacıkları:
+  P1>A (10 ms)
+  A>C1>B (10 ms)
+  B>C2>A (10 ms)
+
+[  0.200270] KILITLENME DED  #1 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 98.7 ms sonra)
+[  0.200287] KILITLENME DED    Döngü  : C1 --[B tamponunda yer]--> C2 --[A tamponunda yer]--> C1
+[  0.200288] KILITLENME DED    Bloke  : 3 iş parçacığı ilerleyemiyor: P1 C1 C2
+[  0.200288] KURTARMA   DED    Kurban : C1 (beklemesi iptal edildi, tuttuğu kaynağı bırakacak)
+[  0.300380] KILITLENME DED  #2 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 88.5 ms sonra)
+[  0.300387] KILITLENME DED    Döngü  : C1 --[B tamponunda yer]--> C2 --[A tamponunda yer]--> C1
+[  0.300389] KILITLENME DED    Bloke  : 3 iş parçacığı ilerleyemiyor: P1 C1 C2
+[  0.300390] KURTARMA   DED    Kurban : C2 (beklemesi iptal edildi, tuttuğu kaynağı bırakacak)
+[  0.400524] KILITLENME DED  #3 tespit edildi: 2 iş parçacıklı döngüsel bekleme (oluşumundan 48.0 ms sonra)
+[  0.400531] KILITLENME DED    Döngü  : C1 --[B tamponunda yer]--> C2 --[A tamponunda yer]--> C1
+[  0.400533] KILITLENME DED    Bloke  : 3 iş parçacığı ilerleyemiyor: P1 C1 C2
+[  0.400534] KURTARMA   DED    Kurban : C1 (beklemesi iptal edildi, tuttuğu kaynağı bırakacak)
+[  0.400535] BILGI      DED  Sonraki kilitlenmeler yalnızca günlük dosyasına yazılacak
+
+=== SONUÇ (10.02 sn) ===
+--- İş parçacıkları ---
+Kim    Uretilen Tuketilen  Kilit(ms)    Yer(ms)   Veri(ms)  Bloke(%)  Kurban
+P1          104         0        0.0     8962.7        0.0      89.4       0
+C1           94       144        0.2     8555.8       10.0      85.4      49
+C2           42        92        0.6     9061.4       20.2      90.6      49
+
+--- Tamponlar ---
+Ad    Boyut   Eklenen Cikarilan  Kalan   OrtDolu EnCokDolu  OgeBekl(ms) EnCokBekl
+A         2       146       144      2      2.00         2      137.801         0
+B         2        94        92      2      2.00         2      209.578         0
+
+--- Performans ---
+Verim (sistemi terk eden öğe)     : 0.0 öğe/sn (0 öğe)
+Verim (bütün tüketim işlemleri)   : 23.5 işlem/sn (236 işlem)
+İşlem başına ortalama bekleme     : 55.905 ms
+  Kilit bekleme                   : 21 kez, ort 0.039 ms, en çok 0.1 ms
+  Tamponda yer bekleme            : 277 kez, ort 95.956 ms, en çok 300.7 ms
+  Tamponda veri bekleme           : 2 kez, ort 15.131 ms, en çok 20.2 ms
+İş parçacığı başına bloke süresi  : ort 8.87 sn (%88.5)
+Kilit çekişme oranı               : %2.45 (21 / 856 kilit alma)
+CPU kullanımı (tek çekirdeğe göre): %0.26
+
+--- Kilitlenme ---
+Kilitlenme sayısı                 : 98 (586.5 / dakika)
+İlk kilitlenme                    : 0.200 sn
+Tespit gecikmesi                  : ort 60.5 ms, en çok 98.7 ms
+Kurtarma için bırakılan öğe       : 98
+1 sn'den uzun bloke olma          : 0 kez
+
+--- Senkronizasyon doğruluğu ---
+A: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+B: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+Öğe korunumu: 104 üretilen = 0 tüketilen + 4 tamponda + 100 elde/bırakılan: DOGRU
+Genel sonuç: BASARILI

@@ -1,0 +1,53 @@
+=== YAPILANDIRMA ===
+Süre: 60 sn | Kip: ordered (iç içe, sabit sıra) | Dedektör aralığı: 100 ms
+Tamponlar: A[5] B[5]
+İş parçacıkları:
+  P1>A (10 ms)
+  P2>A (10 ms)
+  P3>B (10 ms)
+  P4>B (10 ms)
+  A>C1>B (10 ms)
+  B>C2>A (10 ms)
+  A>C3 (10 ms)
+  B>C4 (10 ms)
+  A>C5 (10 ms)
+
+
+=== SONUÇ (60.05 sn) ===
+--- İş parçacıkları ---
+Kim    Uretilen Tuketilen  Kilit(ms)    Yer(ms)   Veri(ms)  Bloke(%)  Kurban
+P1         4885         0     9099.2     1566.3        0.0      17.8       0
+P2         4885         0     9022.5     1643.3        0.0      17.8       0
+P3         3212         0       42.4    27513.0        0.0      45.9       0
+P4         3108         0       37.1    28603.7        0.0      47.7       0
+C1           17        17        6.8    49432.4       20.3      82.4       0
+C2          400       400       22.1    45560.1       10.1      75.9       0
+C3            0      5082     8629.9        0.0        5.8      14.4       0
+C4            0      5932       11.8        0.0        9.8       0.0       0
+C5            0      5066     8781.4        0.0        5.6      14.6       0
+
+--- Tamponlar ---
+Ad    Boyut   Eklenen Cikarilan  Kalan   OrtDolu EnCokDolu  OgeBekl(ms) EnCokBekl
+A         5     10170     10165      5      4.87         5       28.742         4
+B         5      6337      6332      5      5.00         5       47.292         0
+
+--- Performans ---
+Verim (sistemi terk eden öğe)     : 267.8 öğe/sn (16080 öğe)
+Verim (bütün tüketim işlemleri)   : 274.7 işlem/sn (16497 işlem)
+İşlem başına ortalama bekleme     : 5.758 ms
+  Kilit bekleme                   : 20292 kez, ort 1.757 ms, en çok 4.5 ms
+  Tamponda yer bekleme            : 16526 kez, ort 9.338 ms, en çok 70.7 ms
+  Tamponda veri bekleme           : 7 kez, ort 7.378 ms, en çok 10.1 ms
+İş parçacığı başına bloke süresi  : ort 21.11 sn (%35.2)
+Kilit çekişme oranı               : %34.42 (20292 / 58951 kilit alma)
+CPU kullanımı (tek çekirdeğe göre): %2.44
+
+--- Kilitlenme ---
+Kilitlenme sayısı                 : 0 (0.0 / dakika)
+1 sn'den uzun bloke olma          : 0 kez
+
+--- Senkronizasyon doğruluğu ---
+A: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+B: eklenen - çıkarılan = kalan (adet ve toplam): DOGRU
+Öğe korunumu: 16090 üretilen = 16080 tüketilen + 10 tamponda + 0 elde/bırakılan: DOGRU
+Genel sonuç: BASARILI
